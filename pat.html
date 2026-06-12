@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flower Scent - 10 Items Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;700&display=swap" rel="stylesheet">            
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="pat.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo"><h1><i class="fa-solid fa-shop"></i> FLOWER SCENT</h1></div>
+        <div class="cart-box">
+            <i class="fa-solid fa-shopping-basket"></i>
+            <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="products" id="product-list">
+            </div>
+
+        <div class="checkout">
+            <h2><i class="fa-solid fa-file-invoice"></i> ຂໍ້ມູນການສັ່ງຊື້</h2>
+            <input type="text" id="custName" placeholder="ຊື່ ແລະ ນາມສະກຸນ">
+            <input type="text" id="custTel" placeholder="ເບີໂທລະສັບ">
+            <input type="email" id="custEmail" placeholder="ອີເມວ (Email)">
+            <textarea id="custLoc" placeholder="ທີ່ຢູ່ຈັດສົ່ງ"></textarea>
+
+            <div class="coupon-section">
+                <input type="text" id="couponInput" placeholder="ລະຫັດສ່ວນຫຼຸດ (FS)">
+                <button type="button" onclick="applyCoupon()">ນຳໃຊ້</button>
+            </div>
+
+            <div class="summary">
+                <p>ລາຍການ:</p>
+                <div id="cart-list-text" style="margin-top: 5px;">ຍັງຫວ່າງເປົ່າ</div>
+                <hr>
+                <h3>ລວມ: <span id="final-total-text">0 ກີບ</span></h3>
+            </div>
+
+            <button class="btn-confirm" onclick="confirmPurchase()">
+                <i class="fa-solid fa-check-circle"></i> ຢືນຢັນສັ່ງຊື້ & ອອກບິນ
+            </button>
+            <button class="btn-clear" onclick="resetCart()">ລ້າງລາຍການ</button>
+        </div>
+    </div>
+
+    <script src="pat.js"></script>
+</body>
+</html>

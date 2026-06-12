@@ -1,0 +1,230 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Noto Sans Lao', sans-serif;
+    margin: 0; padding: 0;
+}
+
+/* ໂທນສີຫຼັກ: ບົວອ່ອນ, ຄີມ, ຂຽວອ່ອນ (Cuteness Pastels) */
+body {
+    background: #FFFAF5; /* ສີຄີມອ່ອນໆ */
+    padding: 20px;
+    color: #6D5E5C; /* ສີຕານຕີງກາເຟອ່ອນ */
+}
+
+/* --- Header & Logo --- */
+header {
+    display: flex; justify-content: space-between;
+    max-width: 1200px; margin: 0 auto 30px;
+    align-items: center;
+    background: #fff;
+    padding: 15px 30px;
+    border-radius: 20px; /* ມົນຫຼາຍຂຶ້ນ */
+    box-shadow: 0px 6px 18px rgba(243, 166, 181, 0.1);
+    border: 1px solid #FFE4E9;
+}
+
+header h1 {
+    color: #F8B1C2; /* ສີບົວ Pastel */
+    font-size: 1.6rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+header h1 i { margin-right: 8px; }
+
+/* --- Cart Icon --- */
+.cart-box {
+    position: relative;
+    font-size: 26px;
+    color: #F8B1C2;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.cart-box:hover { transform: scale(1.1); }
+#cart-count {
+    position: absolute; top: -10px; right: -15px;
+    background: #FF9AA2; /* ສີບົວແດງສົດໃສ */
+    color: #fff;
+    padding: 3px 9px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* --- Container & Products --- */
+.container {
+    display: grid; grid-template-columns: 2fr 350px;
+    gap: 30px;
+    max-width: 1200px; margin: 0 auto;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+/* --- Product Card (ນ່າຮັກຂຶ້ນ) --- */
+.card {
+    background: #fff;
+    padding: 15px;
+    border-radius: 20px;
+    text-align: center;
+    transition: 0.4s;
+    border: 1px solid #FFEBEF;
+    position: relative;
+    overflow: hidden;
+}
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(243, 166, 181, 0.15);
+}
+.card:after { /* ເພີ່ມຮູບດອກໄມ້ປະດັບເວລາກົດ */
+    content: ''; position: absolute; top: -30%; right: -30%; width: 50%; height: 50%; background: radial-gradient(circle, rgba(255,200,210,0.4) 0%, rgba(255,255,255,0) 70%); border-radius: 50%; opacity: 0; transition: 0.4s; z-index: 0;
+}
+.card:hover:after { opacity: 1; top: -10%; right: -10%; }
+
+.card img {
+    width: 100%; height: 160px;
+    object-fit: cover;
+    border-radius: 15px; /* ມົນ */
+    margin-bottom: 12px;
+    position: relative; z-index: 1;
+}
+.card h2 {
+    margin: 5px 0 3px;
+    font-size: 1.1rem;
+    color: #7D6B69;
+    position: relative; z-index: 1;
+}
+.card p {
+    color: #A3B18A; /* ສີຂຽວ Pastel */
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    position: relative; z-index: 1;
+}
+.card button {
+    background: #FFCAD4; /* ສີບົວອ່ອນ */
+    color: #fff;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: 0.2s;
+    position: relative; z-index: 1;
+}
+.card button:hover { background: #FF9AA2; transform: scale(1.03); }
+
+/* --- Checkout Side (ຂໍ້ມູນການສັ່ງຊື້) --- */
+.checkout {
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 6px 18px rgba(243, 166, 181, 0.1);
+    height: fit-content;
+    position: sticky; top: 20px;
+    border: 1px solid #FFE4E9;
+}
+.checkout h2 {
+    margin-bottom: 25px;
+    font-size: 1.3rem;
+    color: #F8B1C2;
+    text-align: center;
+}
+.checkout h2 i { margin-right: 8px; }
+
+/* --- Input ສີ່ຫຼ່ຽມມົນໆ --- */
+input, textarea {
+    width: 100%;
+    margin-bottom: 18px;
+    padding: 14px;
+    border: 2px solid #FFE4E9; /* ເພີ່ມຂອບອ່ອນໆ */
+    border-radius: 12px;
+    outline: none;
+    background: #FFFAF5;
+    font-size: 0.95rem;
+    color: #7D6B69;
+}
+input:focus {
+    border-color: #FFB3C6;
+    background: #fff;
+}
+textarea { resize: none; height: 80px; }
+
+/* --- Summary & Coupon --- */
+.coupon-section {
+    margin-top: 5px; margin-bottom: 20px;
+    display: flex; gap: 8px;
+}
+.coupon-section input { margin-bottom: 0; padding: 12px; border: 1px solid #FFE4E9; }
+.coupon-section button {
+    padding: 0 18px;
+    background: #FFB3C6; /* ສີບົວເຂັ້ມຂຶ້ນ */
+    color: white; border: none; border-radius: 10px;
+    cursor: pointer; font-weight: bold;
+}
+.coupon-section button:hover { background: #FF9AA2; }
+
+.summary {
+    background: #FFFAF5;
+    padding: 18px;
+    border-radius: 15px;
+    margin: 20px 0;
+    border: 1px solid #FFEBEF;
+}
+.summary p { color: #A89593; font-size: 0.9rem; margin-bottom: 5px; }
+#cart-list-text { max-height: 140px; overflow-y: auto; color: #7D6B69; }
+#cart-list-text span { font-weight: bold; color: #F8B1C2; } /* ຕົວເນັ້ນຊື່ສິນຄ້າ */
+
+.summary hr { margin: 12px 0; border: none; border-top: 2px dashed #FFE4E9; }
+.summary h3 {
+    text-align: right;
+    font-size: 1.25rem;
+    color: #F8B1C2;
+}
+
+/* --- Buttons (Confirm/Clear) --- */
+.btn-confirm {
+    background: #A3B18A; /* ສີຂຽວ Pastel */
+    color: white; border: none;
+    width: 100%; padding: 16px;
+    border-radius: 15px;
+    cursor: pointer; font-weight: bold; font-size: 1.05rem;
+    transition: 0.3s;
+}
+.btn-confirm:hover { background: #92A178; }
+
+.btn-clear {
+    background: none; border: none;
+    color: #D6CBC9; /* ສີຕານອ່ອນຫຼາຍ */
+    width: 100%; margin-top: 15px;
+    cursor: pointer; font-size: 0.8rem; text-decoration: underline;
+}
+
+/* --- Responsive ມືຖື --- */
+@media (max-width: 900px) {
+    body { padding: 15px 10px 100px 10px; } /* ຕື່ມ Padding ລຸ່ມສໍາລັບປຸ່ມມືຖື */
+    header { padding: 12px 20px; border-radius: 15px; margin-bottom: 20px; }
+    header h1 { font-size: 1.3rem; }
+    .container { grid-template-columns: 1fr; gap: 20px; }
+    .products { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; }
+    .card { border-radius: 15px; padding: 12px; }
+    .card img { height: 120px; border-radius: 10px; }
+    .card h2 { font-size: 0.95rem; }
+    .card p { font-size: 0.95rem; }
+    .card button { padding: 8px; border-radius: 10px; }
+
+    /* ປັບໃຫ້ຂໍ້ມູນການສັ່ງຊື້ຢູ່ນຳ້ມືກົດງ່າຍ */
+    .checkout {
+        position: static;
+        padding: 20px;
+        border-radius: 15px;
+        border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+        box-shadow: 0 -4px 10px rgba(243, 166, 181, 0.1);
+        z-index: 10;
+        margin-top: 20px;
+    }
+}
